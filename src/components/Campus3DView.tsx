@@ -11,16 +11,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
-import { CAMPUS_MODEL_DATA } from "../../campus3d/data/campusModelData";
-import type { BuildingModel, RoomSpec } from "../../campus3d/geo/buildings";
-import { drawingToModel } from "../../campus3d/geo/drawingTransform";
-import { buildCampusScene, type CampusScene } from "../../campus3d/scene";
+import { CAMPUS_MODEL_DATA } from "../campus3d/data/campusModel";
+import type { BuildingModel, RoomSpec } from "../campus3d/geo/buildings";
+import { drawingToModel } from "../campus3d/geo/drawingTransform";
+import { buildCampusScene, type CampusScene } from "../campus3d/scene";
 import {
   buildCampus3DScene,
   resolvePick,
   visibleIntersections,
   type Campus3DScene,
-} from "../../campus3d/three/campusScene3D";
+} from "../campus3d/three/campusScene3D";
 
 const webglAvailable = (): boolean => {
   try {

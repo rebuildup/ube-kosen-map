@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from "react";
 
-import { toMeasuredRect } from "./utils/coordinateTransform";
-import type { MeasuredRect } from "./utils/coordinateTransform";
+import { toMeasuredRect } from "./viewport/coordinateTransform";
+import type { MeasuredRect } from "./viewport/coordinateTransform";
 
 export interface ViewportRects {
   container: MeasuredRect;

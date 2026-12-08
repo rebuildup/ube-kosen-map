@@ -7,7 +7,7 @@
  *
  * Usage: bun run tools/floor-diagnostics.mts [buildingKey#floor ...]
  */
-import { CAMPUS_MODEL_DATA } from "../src/campus3d/data/campusModelData";
+import { CAMPUS_MODEL_DATA } from "../src/campus3d/data/campusModel";
 import {
   buildAtomicGraph,
   extendWallsToMeet,

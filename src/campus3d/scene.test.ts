@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CAMPUS_MODEL_DATA } from "./data/campusModelData";
+import { CAMPUS_MODEL_DATA } from "./data/campusModel";
 import { buildCampusScene, campusSceneStats } from "./scene";
 
 const scene = buildCampusScene(CAMPUS_MODEL_DATA);

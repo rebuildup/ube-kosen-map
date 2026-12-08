@@ -10,7 +10,11 @@
  * pure data; realization into meshes lives in lineworkGeometry.ts.
  */
 
-import type { CampusModelData, DrawingPolygon, DrawingSegment } from "../types";
+import type {
+  CampusModelData,
+  DrawingPolygon,
+  DrawingSegment,
+} from "../../types";
 import {
   angleDelta,
   distanceToPolygon,
@@ -19,8 +23,8 @@ import {
   pointInPolygon,
   segmentAngle,
   segmentLength,
-} from "./polygon";
-import { createTerrainSurface, type TerrainSurface } from "./surface";
+} from "../polygon";
+import { createTerrainSurface, type TerrainSurface } from "../surface";
 
 export type LineworkClass =
   | "frame"

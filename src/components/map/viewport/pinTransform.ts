@@ -1,5 +1,5 @@
 import { CAMPUS_MAP_BOUNDS } from "../../../data/buildings";
-import type { Coordinate } from "../../../types/map";
+import type { Coordinate } from "../../../mapTypes";
 
 /**
  * Fixed map rotation applied to the inline campus SVG.
@@ -7,7 +7,7 @@ import type { Coordinate } from "../../../types/map";
  * The map content is rotated 90 degrees inside the SVG viewport, so every
  * map-space coordinate passes through this transform. Rotation is a build-time
  * constant (the interactive rotate mode was removed in #39); keeping it as a
- * pure module makes the transform testable and keeps VectorMap free of
+ * pure module makes the transform testable and keeps VectorView free of
  * per-render trigonometry.
  */
 export const MAP_ROTATION_DEGREES = 90;

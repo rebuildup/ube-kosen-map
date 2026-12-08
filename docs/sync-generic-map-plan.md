@@ -1,7 +1,7 @@
 # Generic Map Sync Implementation Plan
 
 > **Note:** この文書は完了済みの移行作業の歴史的記録であり、現行の正本ではない。
-> 現行の要求は `docs/product/requirements.md`、設計判断は `docs/adr/`、
+> 現行の要求は `docs/requirements.md`、設計判断は `docs/adr/`、
 > 作業規約は `AGENTS.md` を参照すること（ADR-0039）。
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.

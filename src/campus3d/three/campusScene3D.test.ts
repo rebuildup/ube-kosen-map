@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 
-import { CAMPUS_MODEL_DATA } from "../data/campusModelData";
+import { CAMPUS_MODEL_DATA } from "../data/campusModel";
 import { buildCampusScene } from "../scene";
 import {
   buildCampus3DScene,

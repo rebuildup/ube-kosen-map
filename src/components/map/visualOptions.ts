@@ -1,4 +1,4 @@
-export interface MapVisualOptions {
+export interface VisualOptions {
   fillPrimary: string;
   fillSecondary: string;
   fillTertiary: string;
@@ -14,7 +14,7 @@ export interface MapVisualOptions {
   fullscreenBackdropColor: string;
 }
 
-export const DEFAULT_MAP_VISUAL_OPTIONS: MapVisualOptions = {
+export const DEFAULT_VISUAL_OPTIONS: VisualOptions = {
   backgroundColor: "#ffffff",
   fillAlert: "#404040",
   fillBright: "#DADADA",

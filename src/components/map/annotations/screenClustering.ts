@@ -1,5 +1,5 @@
 /**
- * Screen-space clustering used by VectorMap.
+ * Screen-space clustering used by VectorView.
  *
  * Grouping is decided in screen pixels (via an injected projection) while
  * cluster coordinates stay in the caller's map coordinate space. This keeps

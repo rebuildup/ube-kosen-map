@@ -52,7 +52,7 @@ challenge suite）へ対応付ける。
 | F6 | ジェスチャーのpointer/touch経路、ピンのタップ領域 | freeze時の390px幅確認 |
 | F7 | `MapPin` のaria-label・button化、`ZoomControls` のaria-label | コードレビュー + freeze時のキーボード確認 |
 | N1 | `src/data/`（純データ）と `src/components/map/`（描画）の分離 | `check:data`、module境界のレビュー |
-| N2 | `quality/check-data-integrity.mts` | `bun run check:data`（worker/integration/release全gate + challenge suite） |
+| N2 | `quality/check_data_integrity.mts` | `bun run check:data`（worker/integration/release全gate + challenge suite） |
 | N3 | hook分解（ADR-0038案B）: `useMapGestures`/`useFloorSelection`/`useMapSelection`/`useViewportMeasurement` + 純粋utils | `typecheck`/`eslint`（react-hooks rules）+ `mapGeometry.test.ts`/`viewport.test.ts` |
 | N4 | `mise.toml` + `bun.lock` + `AGENTS.md` のbootstrap手順 | fresh cloneでの `validate:integration` 実行 |
 

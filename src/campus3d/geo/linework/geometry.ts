@@ -8,16 +8,16 @@
  * space; the renderer adapter (#57) converts specs into THREE objects.
  */
 
-import type { CampusModelData } from "../types";
+import type { CampusModelData } from "../../types";
 import {
   drawingToModel,
   metersToModelUnits,
   METERS_PER_MODEL_UNIT,
   TERRAIN_STEP_MODEL,
-} from "./drawingTransform";
-import { createBuildingQueries, countGroups } from "./linework";
-import type { ClassifiedSegment, LineworkResult } from "./linework";
-import { addRegionStairs, addStepBoxes, type StepSpec } from "./stairs";
+} from "../drawingTransform";
+import { createBuildingQueries, countGroups } from "./model";
+import type { ClassifiedSegment, LineworkResult } from "./model";
+import { addRegionStairs, addStepBoxes, type StepSpec } from "../stairs";
 
 /** Triangle mesh in model space: positions [x,y,z], indices, optional per-vertex colors (hex) and uvs. */
 export interface MeshSpec {

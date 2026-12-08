@@ -1,4 +1,4 @@
-import type { Rect } from "../../../types/map";
+import type { Rect } from "../../../mapTypes";
 
 /**
  * Pure pin-label layout: decides which side (left/right) each pin label

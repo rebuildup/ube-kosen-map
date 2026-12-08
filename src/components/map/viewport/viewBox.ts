@@ -1,4 +1,4 @@
-// Explicit .ts extension: quality/check-data-integrity.mts imports this
+// Explicit .ts extension: quality/check_data_integrity.mts imports this
 // module under plain `node` (type stripping), which requires extensions.
 import { CAMPUS_MAP_BOUNDS } from "../../../data/buildings.ts";
 import type {
@@ -6,7 +6,7 @@ import type {
   InteractivePoint,
   MapMode,
   ViewBox,
-} from "../../../types/map";
+} from "../../../mapTypes";
 import type { MapBoundsSize } from "./coordinateTransform";
 
 export const clamp = (value: number, min: number, max: number) =>

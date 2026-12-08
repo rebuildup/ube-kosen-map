@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Dependency-free data integrity check for the campus map.
-// Runnable via `node quality/check-data-integrity.mts` (Node >= 22.6 type
+// Runnable via `node quality/check_data_integrity.mts` (Node >= 22.6 type
 // stripping) so it can execute in environments without node_modules, e.g.
 // the system-quality challenge harness.
 //
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { CAMPUS_MAP_BOUNDS } from "../src/data/buildings.ts";
 import { BUILDING_FLOOR_CONFIGS } from "../src/data/floorConfig.ts";
 import amenitiesJson from "../src/data/mapAmenities.json" with { type: "json" };
-import { floorNumberFromId } from "../src/components/map/utils/viewport.ts";
+import { floorNumberFromId } from "../src/components/map/viewport/viewBox.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const violations: string[] = [];

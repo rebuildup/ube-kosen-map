@@ -7,7 +7,7 @@ import {
 import {
   resolveDetectedFloorId,
   resolveFocusedFloorId,
-} from "./utils/floorSelection";
+} from "./interaction/floorSelection";
 
 const BUILDING_BY_ID = new Map(
   BUILDING_FLOOR_CONFIGS.map((building) => [building.id, building]),

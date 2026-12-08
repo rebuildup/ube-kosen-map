@@ -7,7 +7,7 @@
  * stays close enough that the isolated floor / selected room fills the
  * frame for the whole recording.
  *
- * Usage: bun run tools/campus3d-demo-gif.mts
+ * Usage: bun run tools/campus3d_demo_gif.mts
  *   (dev server on :5173 + headless Chrome with --remote-debugging-port=9222)
  * Output: docs/evidence/campus3d-demo.gif
  */

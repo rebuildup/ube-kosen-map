@@ -13,7 +13,7 @@
  * `bun run tools/room-report.mts`.
  */
 
-import { CAMPUS_MODEL_DATA } from "./data/campusModelData";
+import { CAMPUS_MODEL_DATA } from "./data/campusModel";
 import { withComplementedBuildings } from "./data/complemented";
 import { HP_BUILDING_INFO } from "./data/buildingRegistry";
 import { CAMPUS3D_TO_MAP2D } from "./data/map2dBuildings";

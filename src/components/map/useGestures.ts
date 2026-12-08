@@ -12,17 +12,20 @@ import {
   type TouchList as ReactTouchList,
 } from "react";
 
-import type { Coordinate, ViewBox } from "../../types/map";
-import { calculatePanViewBox } from "./utils/dragPan";
-import { addTouchPointer, removeTouchPointer } from "./utils/pointerGesture";
-import { shouldIgnoreTouchTarget } from "./utils/touchTargetGuard";
+import type { Coordinate, ViewBox } from "../../mapTypes";
+import { calculatePanViewBox } from "./viewport/dragPan";
+import {
+  addTouchPointer,
+  removeTouchPointer,
+} from "./interaction/pointerGesture";
+import { shouldIgnoreTouchTarget } from "./interaction/touchTargetGuard";
 import {
   computeDragZoomViewBox,
   computePinchViewBox,
   zoomViewBoxAtPoint,
   type PinchZoomStart,
   type ViewBoxSpanLimits,
-} from "./utils/viewport";
+} from "./viewport/viewBox";
 
 const DRAG_CURSOR_ACTIVATION_DISTANCE = 3;
 const GESTURE_THRESHOLD_PX = 10;
@@ -36,7 +39,7 @@ type TouchLike = { clientX: number; clientY: number };
 type TouchCollection =
   TouchList | ReactTouchList | Array<{ clientX: number; clientY: number }>;
 
-export interface MapGestureOptions {
+export interface GestureOptions {
   containerRef: RefObject<HTMLDivElement | null>;
   svgRef: RefObject<SVGSVGElement | null>;
   viewBox: ViewBox;
@@ -59,15 +62,15 @@ export interface MapGestureOptions {
  * Pointer/touch/wheel gesture state machine for the map.
  *
  * Owns drag/pinch/tap recognition and translates gestures into viewBox
- * updates via the pure functions in utils/viewport + utils/dragPan. App
+ * updates via the pure functions in viewport/ + viewport/dragPan. App
  * semantics (building selection, map clicks, zoom cycling) are delegated
  * through onSingleTap/onDoubleTap/onGestureStart so this hook stays a
  * mechanical layer. Latest option values are read through a ref so the
  * document-level listeners never go stale.
  */
-type LatestOptions = MapGestureOptions & { isShiftPressed: boolean };
+type LatestOptions = GestureOptions & { isShiftPressed: boolean };
 
-export const useMapGestures = (options: MapGestureOptions) => {
+export const useGestures = (options: GestureOptions) => {
   const { containerRef, svgRef } = options;
   const [isDragging, setIsDragging] = useState(false);
   const [isDragCursorActive, setIsDragCursorActive] = useState(false);

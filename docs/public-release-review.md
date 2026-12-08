@@ -9,7 +9,7 @@
 | --- | --- | --- | --- |
 | LICENSE 未設定 | 公開repoで再利用条件が不明。コードと学校由来素材の権利が未分離 | 二層構成の LICENSE ファイルを追加（コード: MIT、地図素材: 利用条件を明記） | 実施済み |
 | Git履歴の残存資料 | `docs/reference/binran.pdf`（学生便覧PDF）、`data/` 配下の検査設定backup・3D graph JSON、`CORE_POLICY.md`/`AGENT.md`/`CLAUDE.md`、`.claude/agent-log.txt` が全commit履歴に残存 | 履歴は既にpublic公開済みのため書き換えず、選択肢Aを採用。`.gitignore` で再混入を防止 | 実施済み |
-| `docs/plans/2026-03-09-sync-generic-map.md` の正本関係 | comfes-2026からの同期計画で、参照先 `docs/reference/*`・`npm run typecheck` 等が現行と不整合。現行プロダクト方針の正本に見えると誤読される | ADR-0039 で「歴史的記録・非正本」として位置付け | 実施済み |
+| `docs/sync-generic-map-plan.md` の正本関係 | comfes-2026からの同期計画で、参照先 `docs/reference/*`・`npm run typecheck` 等が現行と不整合。現行プロダクト方針の正本に見えると誤読される | ADR-0039 で「歴史的記録・非正本」として位置付け | 実施済み |
 | package.json version | `0.2.0` は release-0-2-0 と一致。他にversion参照なし | 整合確認済み | 実施済み |
 | PR #20（3Dキャンパスモデル） | `public/campus-3d.html` 単体ファイル。寮生手帳の棟別平面図（部屋番号入り）をソースに寮の部屋単位モデルを含む。未マージだが誤mergeで公開される経路がある | PRをcloseし、再評価結果を記録（下記） | 実施済み |
 
@@ -62,14 +62,14 @@ history rewrite（git filter-repo等）を実行しても、GitHub上の既存co
 - リスク: 寮生手帳の棟別平面図（部屋番号入り）をソースに、寮の部屋単位
   モデル・部屋番号を含む。学校発行文書由来の詳細な室内情報であり、
   公開するとプライバシー・施設管理上の懸念がある。要件定義でも
-  「3D表示」は対象外（`docs/product/requirements.md`）。
+  「3D表示」は対象外（`docs/requirements.md`）。
 - 対策: PR #20 をclose（再オープン可能）。将来3D化を再検討する場合は
   寮の部屋番号レベルの詳細を除外した版からやり直す。
 
 ## 実施済み対策
 
 - PR #20 のcloseと評価記録（本書 + PRコメント）
-- `docs/plans/2026-03-09-sync-generic-map.md` の非正本化（ADR-0039）
+- `docs/sync-generic-map-plan.md` の非正本化（ADR-0039）
 - version整合の確認（package.json 0.2.0 = release-0-2-0）
 - LICENSE ファイルの追加（コードMIT＋地図素材条項の二層構成）
 - `.gitignore` による履歴残存資料の再混入防止（選択肢A）
