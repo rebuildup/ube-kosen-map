@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { resolveRoute, parseArgs, discoverProjectRoot } from './dispatch.mts';
 const here=dirname(fileURLToPath(import.meta.url));
-const config=JSON.parse(readFileSync(join(here,'agent-routing.example.json'),'utf8'));
+const config=JSON.parse(readFileSync(join(here,'example.json'),'utf8'));
 test('free review route stays free and excludes fallback',()=>{
   assert.deepEqual(resolveRoute(config,'review'),{role:'review',supervisor:'herdr',harness:'omp',provider:'openrouter-free',fallback:'none',nativeSubagents:'deny'});
 });
@@ -30,7 +30,7 @@ test('command validation rejects unknown flags',()=>{
   assert.throws(()=>parseArgs(['start','--config','x','--role','review','--cwd','.','--name','test','--model','paid']),/invalid/);
 });
 test('plan requires no installed agent/herdr binary',()=>{
-  const child=spawnSync(process.execPath,[join(here,'dispatch.mts'),'plan','--config',join(here,'agent-routing.example.json'),'--role','review'],{encoding:'utf8',env:{PATH:'/nonexistent'}});
+  const child=spawnSync(process.execPath,[join(here,'dispatch.mts'),'plan','--config',join(here,'example.json'),'--role','review'],{encoding:'utf8',env:{PATH:'/nonexistent'}});
   assert.equal(child.status,0,child.stderr);
   assert.equal(JSON.parse(child.stdout).provider,'openrouter-free');
 });
