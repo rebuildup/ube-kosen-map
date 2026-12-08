@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { CAMPUS_MODEL_DATA } from "../data/campusModelData";
-import { TERRAIN_STEP_MODEL } from "./drawingTransform";
-import { classifyLinework } from "./linework";
-import { buildLineworkGeometry } from "./lineworkGeometry";
-import { createTerrainSurface } from "./surface";
+import { CAMPUS_MODEL_DATA } from "../../data/campusModel";
+import { TERRAIN_STEP_MODEL } from "../drawingTransform";
+import { classifyLinework } from "./model";
+import { buildLineworkGeometry } from "./geometry";
+import { createTerrainSurface } from "../surface";
 
 const result = classifyLinework(CAMPUS_MODEL_DATA);
 

@@ -1,5 +1,5 @@
 {
-  "command": ["node", "quality/check-data-integrity.mts"],
+  "command": ["node", "quality/check_data_integrity.mts"],
   "timeoutMs": 30000,
   "cases": [
     {

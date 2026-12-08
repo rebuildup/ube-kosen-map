@@ -4,7 +4,7 @@
  * human review against the source plans.
  * Usage: bun run tools/anomaly-scan.mts
  */
-import { CAMPUS_MODEL_DATA } from "../src/campus3d/data/campusModelData.ts";
+import { CAMPUS_MODEL_DATA } from "../src/campus3d/data/campusModel.ts";
 import { withComplementedBuildings } from "../src/campus3d/data/complemented.ts";
 import { buildCampusModel } from "../src/campus3d/geo/buildings.ts";
 import { METERS_PER_DRAWING_UNIT } from "../src/campus3d/geo/drawingTransform.ts";

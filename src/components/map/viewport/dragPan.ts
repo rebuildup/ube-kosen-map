@@ -1,4 +1,4 @@
-import type { Coordinate, ViewBox } from "../../../types/map";
+import type { Coordinate, ViewBox } from "../../../mapTypes";
 import type { MapBoundsSize } from "./coordinateTransform";
 
 interface CalculatePanViewBoxParams {

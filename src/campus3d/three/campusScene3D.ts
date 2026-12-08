@@ -9,7 +9,7 @@
 import * as THREE from "three";
 
 import type { CampusScene } from "../scene";
-import { buildLineworkGeometry } from "../geo/lineworkGeometry";
+import { buildLineworkGeometry } from "../geo/linework/geometry";
 import { drawingToModel } from "../geo/drawingTransform";
 import type {
   PrismSpec,
@@ -18,7 +18,7 @@ import type {
   RoomSpec,
 } from "../geo/buildings";
 import type { StepSpec } from "../geo/stairs";
-import type { MeshSpec, PostSpec } from "../geo/lineworkGeometry";
+import type { MeshSpec, PostSpec } from "../geo/linework/geometry";
 
 /** Result of resolving a pointer pick against the built scene. */
 export interface CampusPick {

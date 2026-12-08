@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { CAMPUS_MODEL_DATA } from "./data/campusModelData";
+import { CAMPUS_MODEL_DATA } from "./data/campusModel";
 import { withComplementedBuildings } from "./data/complemented";
 import {
   BUILDING_REGISTRY,

@@ -9,7 +9,7 @@ import type { LucideIcon } from "lucide-react";
 import { Image, Toilet, Trash2 } from "lucide-react";
 import type React from "react";
 
-import type { Coordinate, MapItemType } from "../../types/map";
+import type { Coordinate, MapItemType } from "../../mapTypes";
 
 interface MapPinProps {
   id: string;
@@ -86,8 +86,9 @@ export const MapPin: React.FC<MapPinProps> = ({
   const baseColor = color || getPointColor(type);
   const IconComponent = POINT_TYPE_ICONS[type];
   const ICON_SIZE = 12;
-  const innerText = innerLabel != null && innerLabel !== "" ? innerLabel : null;
-  const showTextInsidePin = innerText != null;
+  const innerText =
+    innerLabel !== null && innerLabel !== "" ? innerLabel : null;
+  const showTextInsidePin = innerText !== null;
 
   // Google Maps standard pin size - shorter pointer
   const PIN_WIDTH = 24;

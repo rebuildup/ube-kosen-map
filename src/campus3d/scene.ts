@@ -14,11 +14,11 @@ import {
   classifyLinework,
   type LineworkResult,
   type LineworkStats,
-} from "./geo/linework";
+} from "./geo/linework/model";
 import {
   buildLineworkGeometry,
   type LineworkGeometry,
-} from "./geo/lineworkGeometry";
+} from "./geo/linework/geometry";
 import { buildCampusModel, type CampusModel } from "./geo/buildings";
 import { outdoorSteps, type StepSpec } from "./geo/stairs";
 

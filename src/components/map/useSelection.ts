@@ -11,13 +11,16 @@ import type {
   InteractivePoint,
   PointCluster,
   ViewBox,
-} from "../../types/map";
+} from "../../mapTypes";
 import {
   BUILDING_FLOOR_CONFIGS,
   type BuildingFloorConfig,
 } from "../../data/floorConfig";
-import { computeCardPosition, type CardPlacement } from "./utils/cardPlacement";
-import { toMeasuredRect } from "./utils/coordinateTransform";
+import {
+  computeCardPosition,
+  type CardPlacement,
+} from "./annotations/cardPlacement";
+import { toMeasuredRect } from "./viewport/coordinateTransform";
 
 interface UseMapSelectionOptions {
   containerRef: RefObject<HTMLDivElement | null>;
@@ -41,7 +44,7 @@ interface UseMapSelectionOptions {
  * open, and where that card is placed. Building/floor changes triggered by
  * point taps are delegated to the floor-selection setters.
  */
-export const useMapSelection = ({
+export const useSelection = ({
   containerRef,
   onPointClick,
   onPointHover,

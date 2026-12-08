@@ -2,7 +2,7 @@ import type React from "react";
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { useLanguage } from "../../context/LanguageContext";
+import { useLanguage } from "../../LanguageContext";
 import {
   BUILDING_FLOOR_CONFIGS,
   type BuildingFloorConfig,
@@ -12,28 +12,25 @@ import type {
   InteractivePoint,
   PointCluster,
   ViewBox,
-} from "../../types/map";
+} from "../../mapTypes";
 import FloorSelector from "./FloorSelector";
-import { ClusterPin, HighlightPin, MapPin, getPointColor } from "./MapPin";
+import { ClusterPin, HighlightPin, MapPin, getPointColor } from "./Pins";
 import ZoomControls from "./ZoomControls";
-import {
-  DEFAULT_MAP_VISUAL_OPTIONS,
-  type MapVisualOptions,
-} from "./mapVisualOptions";
+import { DEFAULT_VISUAL_OPTIONS, type VisualOptions } from "./visualOptions";
 import {
   MAP_LAYER_TRANSFORM,
   ROTATED_MAP_BOUNDS,
   inverseTransformPinCoordinate,
   transformPinCoordinate as transformPinCoordinateBase,
-} from "./utils/pinTransform";
-import { clusterPointsOnScreen } from "./utils/screenClustering";
+} from "./viewport/pinTransform";
+import { clusterPointsOnScreen } from "./annotations/screenClustering";
 import {
   clientToMapCoordinate,
   getSVGContentRect,
   clientToViewBoxCoordinate,
   viewBoxToScreenCoordinate,
-} from "./utils/coordinateTransform";
-import { layoutPinLabels } from "./utils/pinLabelLayout";
+} from "./viewport/coordinateTransform";
+import { layoutPinLabels } from "./annotations/pinLabelLayout";
 import {
   computeCenteredViewBox,
   computeFittedViewBox,
@@ -44,10 +41,10 @@ import {
   effectivePointCoordinate,
   resolveInitialViewBox,
   zoomViewBoxCentered,
-} from "./utils/viewport";
+} from "./viewport/viewBox";
 import { useFloorSelection, ROOM_LINE_GROUP_IDS } from "./useFloorSelection";
-import { useMapGestures } from "./useMapGestures";
-import { useMapSelection } from "./useMapSelection";
+import { useGestures } from "./useGestures";
+import { useSelection } from "./useSelection";
 import { useViewportMeasurement } from "./useViewportMeasurement";
 
 const CAMPUS_MAP_URL = "/campus-map3.svg?v=20260305-1";
@@ -68,7 +65,7 @@ const ADJUSTED_MAP_BOUNDS = {
 const BASE_CLUSTER_DISTANCE_PX = 28;
 const AMENITY_CLUSTER_DISTANCE_PX = 42;
 
-interface VectorMapProps {
+interface VectorViewProps {
   // 基本設定
   mode?: "display" | "detail" | "interactive";
   height?: string;
@@ -95,13 +92,13 @@ interface VectorMapProps {
   minZoom?: number;
   initialZoom?: number; // 追加: 初期ズーム倍率
   initialCenter?: Coordinate;
-  mapVisualOptions?: MapVisualOptions;
+  visualOptions?: VisualOptions;
   pinCoordinateScale?: number;
   pinCoordinateOffsetX?: number;
   pinCoordinateOffsetY?: number;
 }
 
-const VectorMap: React.FC<VectorMapProps> = ({
+const VectorView: React.FC<VectorViewProps> = ({
   className = "",
   enableFullscreen = true,
   fullscreenLabel,
@@ -121,7 +118,7 @@ const VectorMap: React.FC<VectorMapProps> = ({
   showControls = true,
   showPins = true,
   showGrid = false,
-  mapVisualOptions = DEFAULT_MAP_VISUAL_OPTIONS,
+  visualOptions = DEFAULT_VISUAL_OPTIONS,
   pinCoordinateScale = 1,
   pinCoordinateOffsetX = 0,
   pinCoordinateOffsetY = 0,
@@ -280,7 +277,7 @@ const VectorMap: React.FC<VectorMapProps> = ({
   );
 
   // Point/cluster selection and card overlay state.
-  const selection = useMapSelection({
+  const selection = useSelection({
     containerRef,
     onPointClick,
     onPointHover,
@@ -458,7 +455,7 @@ const VectorMap: React.FC<VectorMapProps> = ({
 
   // Pointer/touch/wheel gesture state machine. ViewBox math lives in
   // utils/viewport + utils/dragPan; tap semantics are delegated above.
-  const gestures = useMapGestures({
+  const gestures = useGestures({
     containerRef,
     getContentSize,
     onDoubleTap: handleDoubleTap,
@@ -913,23 +910,23 @@ const VectorMap: React.FC<VectorMapProps> = ({
         `[id="${groupId}"] .cls-3,[id="${groupId}"] .cls-7,[id="${groupId}"] .cls-14,[id="${groupId}"] .cls-15`,
     ).join(",");
     const baseRoomLineRule =
-      mapVisualOptions.showRoomLines || !floorRoomLineTargets
+      visualOptions.showRoomLines || !floorRoomLineTargets
         ? ""
         : `${floorRoomLineTargets}{visibility:hidden!important}`;
     return `
-.cls-1{fill:${mapVisualOptions.fillPrimary}!important}
-.cls-2,.cls-16{fill:${mapVisualOptions.fillSecondary}!important}
-.cls-4,.cls-9,.cls-18{fill:${mapVisualOptions.fillTertiary}!important}
-.cls-5{fill:${mapVisualOptions.fillLight}!important}
-.cls-6{fill:${mapVisualOptions.fillDark}!important}
-.cls-8,.cls-11{fill:${mapVisualOptions.fillBright}!important}
-.cls-10{fill:${mapVisualOptions.fillBright}!important}
-.cls-12{fill:${mapVisualOptions.fillSecondary}!important}
-.cls-13,.cls-17{fill:${mapVisualOptions.fillPrimary}!important}
-.cls-19{fill:${mapVisualOptions.fillAlert}!important}
+.cls-1{fill:${visualOptions.fillPrimary}!important}
+.cls-2,.cls-16{fill:${visualOptions.fillSecondary}!important}
+.cls-4,.cls-9,.cls-18{fill:${visualOptions.fillTertiary}!important}
+.cls-5{fill:${visualOptions.fillLight}!important}
+.cls-6{fill:${visualOptions.fillDark}!important}
+.cls-8,.cls-11{fill:${visualOptions.fillBright}!important}
+.cls-10{fill:${visualOptions.fillBright}!important}
+.cls-12{fill:${visualOptions.fillSecondary}!important}
+.cls-13,.cls-17{fill:${visualOptions.fillPrimary}!important}
+.cls-19{fill:${visualOptions.fillAlert}!important}
 .cls-1,.cls-2,.cls-3,.cls-4,.cls-5,.cls-6,.cls-7,.cls-8,.cls-9,.cls-10,.cls-11,.cls-12,.cls-13,.cls-14,.cls-15,.cls-16,.cls-17,.cls-18,.cls-19{
-  stroke:${mapVisualOptions.strokeColor}!important;
-  stroke-width:${mapVisualOptions.strokeWidth}px!important;
+  stroke:${visualOptions.strokeColor}!important;
+  stroke-width:${visualOptions.strokeWidth}px!important;
 }
 path,polygon,polyline,rect,circle,ellipse,line,g{
   touch-action:none!important;
@@ -937,7 +934,7 @@ path,polygon,polyline,rect,circle,ellipse,line,g{
 [id="frame"]{display:none!important}
 ${baseRoomLineRule}
     `;
-  }, [mapVisualOptions]);
+  }, [visualOptions]);
 
   const containerClassNames = [
     "relative overflow-hidden vector-map-container",
@@ -948,7 +945,7 @@ ${baseRoomLineRule}
     .join(" ");
 
   const containerStyle: CSSProperties = {
-    backgroundColor: mapVisualOptions.backgroundColor,
+    backgroundColor: visualOptions.backgroundColor,
     borderRadius: resolvedFullscreen ? 0 : undefined,
     boxShadow: resolvedFullscreen
       ? "0 20px 40px rgba(15, 23, 42, 0.35)"
@@ -979,7 +976,7 @@ ${baseRoomLineRule}
           aria-hidden="true"
           className="fixed inset-0"
           style={{
-            backgroundColor: mapVisualOptions.fullscreenBackdropColor,
+            backgroundColor: visualOptions.fullscreenBackdropColor,
             zIndex: 50,
           }}
         />
@@ -1048,7 +1045,7 @@ ${baseRoomLineRule}
               }
             }}
             style={{
-              backgroundColor: mapVisualOptions.backgroundColor,
+              backgroundColor: visualOptions.backgroundColor,
               backfaceVisibility: "hidden",
               pointerEvents: "auto",
               shapeRendering: "geometricPrecision",
@@ -1089,12 +1086,12 @@ ${baseRoomLineRule}
                   : [];
               const lowerFloorFillRule =
                 !isAreaFocusedInActiveBuilding && lowerSvgGroupIds.length > 0
-                  ? `${lowerSvgGroupIds.map((groupId) => `${scope} [id="${groupId}"]>path,${scope} [id="${groupId}"]>g>path`).join(",")}{fill:${mapVisualOptions.fillSecondary}!important}`
+                  ? `${lowerSvgGroupIds.map((groupId) => `${scope} [id="${groupId}"]>path,${scope} [id="${groupId}"]>g>path`).join(",")}{fill:${visualOptions.fillSecondary}!important}`
                   : "";
               const lowerFloorRoomRule =
                 !isAreaFocusedInActiveBuilding &&
                 lowerSvgGroupIds.length > 0 &&
-                !mapVisualOptions.showRoomLines
+                !visualOptions.showRoomLines
                   ? `${lowerSvgGroupIds.map((groupId) => `${scope} [id="${groupId}"] .cls-3,${scope} [id="${groupId}"] .cls-7,${scope} [id="${groupId}"] .cls-14,${scope} [id="${groupId}"] .cls-15`).join(",")}{visibility:hidden!important}`
                   : "";
               const lowerFloorHideRule =
@@ -1107,7 +1104,7 @@ ${baseRoomLineRule}
                   : "";
               const selectedFloorFillRule = isAreaFocusedInActiveBuilding
                 ? ""
-                : `${scope} [id="${svgGroupId}"]>path,${scope} [id="${svgGroupId}"]>g>path{fill:${mapVisualOptions.highlightFill}!important}`;
+                : `${scope} [id="${svgGroupId}"]>path,${scope} [id="${svgGroupId}"]>g>path{fill:${visualOptions.highlightFill}!important}`;
 
               return (
                 <style>{`
@@ -1136,7 +1133,7 @@ ${scope} [id="${svgGroupId}"] .cls-3,${scope} [id="${svgGroupId}"] .cls-7,${scop
             {focusedAreaPolygonSvg && (
               <polygon
                 points={focusedAreaPolygonSvg}
-                fill={mapVisualOptions.highlightFill}
+                fill={visualOptions.highlightFill}
                 fillOpacity={1}
                 stroke="none"
                 pointerEvents="none"
@@ -1149,8 +1146,8 @@ ${scope} [id="${svgGroupId}"] .cls-3,${scope} [id="${svgGroupId}"] .cls-7,${scop
                 <style>{`
 #area-stroke-layer .cls-1,#area-stroke-layer .cls-2,#area-stroke-layer .cls-3,#area-stroke-layer .cls-4,#area-stroke-layer .cls-5,#area-stroke-layer .cls-6,#area-stroke-layer .cls-7,#area-stroke-layer .cls-8,#area-stroke-layer .cls-9,#area-stroke-layer .cls-10,#area-stroke-layer .cls-11,#area-stroke-layer .cls-12,#area-stroke-layer .cls-13,#area-stroke-layer .cls-14,#area-stroke-layer .cls-15,#area-stroke-layer .cls-16,#area-stroke-layer .cls-17,#area-stroke-layer .cls-18,#area-stroke-layer .cls-19{
   fill:none!important;
-  stroke:${mapVisualOptions.strokeColor}!important;
-  stroke-width:${mapVisualOptions.strokeWidth}px!important;
+  stroke:${visualOptions.strokeColor}!important;
+  stroke-width:${visualOptions.strokeWidth}px!important;
 }
 ${focusedAreaHiddenFloorGroupIds.length > 0 ? `${focusedAreaHiddenFloorGroupIds.map((groupId) => `#area-stroke-layer [id="${groupId}"]`).join(",")}{display:none!important}` : ""}
 #area-stroke-layer .cls-3,#area-stroke-layer .cls-7,#area-stroke-layer .cls-14,#area-stroke-layer .cls-15{
@@ -1459,4 +1456,4 @@ ${focusedAreaHiddenFloorGroupIds.length > 0 ? `${focusedAreaHiddenFloorGroupIds.
   );
 };
 
-export default VectorMap;
+export default VectorView;

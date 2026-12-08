@@ -7,14 +7,14 @@ import {
   getSVGContentRect,
   clientToViewBoxCoordinate,
   viewBoxToScreenCoordinate,
-} from "./coordinateTransform";
+} from "../viewport/coordinateTransform";
 import { layoutPinLabels } from "./pinLabelLayout";
 import {
   MAP_LAYER_TRANSFORM,
   ROTATED_MAP_BOUNDS,
   inverseTransformPinCoordinate,
   transformPinCoordinate,
-} from "./pinTransform";
+} from "../viewport/pinTransform";
 import {
   computeDragZoomViewBox,
   computePinchViewBox,
@@ -23,7 +23,7 @@ import {
   zoomViewBoxAtPoint,
   zoomViewBoxCentered,
   type PinchZoomStart,
-} from "./viewport";
+} from "../viewport/viewBox";
 
 const LIMITS = computeSpanLimits(
   { ...ROTATED_MAP_BOUNDS, marginX: 200, marginY: 200 },

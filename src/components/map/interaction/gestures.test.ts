@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { calculatePanViewBox } from "./dragPan";
+import { calculatePanViewBox } from "../viewport/dragPan";
 import { addTouchPointer, removeTouchPointer } from "./pointerGesture";
-import { clusterPointsOnScreen } from "./screenClustering";
+import { clusterPointsOnScreen } from "../annotations/screenClustering";
 import { shouldIgnoreTouchTarget } from "./touchTargetGuard";
 
 const makePoint = (id: string, x: number, y: number) => ({

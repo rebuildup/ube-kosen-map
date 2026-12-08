@@ -8,7 +8,7 @@ import {
   floorNumberFromId,
   niceInterval,
   resolveInitialViewBox,
-} from "./viewport";
+} from "./viewBox";
 
 const BOUNDS = { height: 1000, width: 500 };
 

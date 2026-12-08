@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { CAMPUS_MODEL_DATA } from "../src/campus3d/data/campusModelData.ts";
+import { CAMPUS_MODEL_DATA } from "../src/campus3d/data/campusModel.ts";
 import { withComplementedBuildings } from "../src/campus3d/data/complemented.ts";
 import { buildCampusModel } from "../src/campus3d/geo/buildings.ts";
 import type { DrawingPoint, DrawingPolygon } from "../src/campus3d/types.ts";

@@ -28,7 +28,7 @@
     },
     "contract": {
       "meaning": "data層(buildings/floorConfig/amenities)と公開SVG・設定の相互参照整合性",
-      "runner": "node quality/check-data-integrity.mts",
+      "runner": "node quality/check_data_integrity.mts",
       "entry": "bun run check:data",
       "scope": "src/data/**, public/campus-map3.svg"
     },
@@ -93,7 +93,7 @@
   "challenge": {
     "runner": ".agents/skills/system-quality/scripts/challenge.mts",
     "suite": "quality/challenge-suite.json",
-    "command": ["node", "quality/check-data-integrity.mts"],
+    "command": ["node", "quality/check_data_integrity.mts"],
     "semantics": "隔離コピーへ違反を注入しexit 1+固有診断で拒否、正当変更を受理することを実証",
     "known_gap": "依存を要する検査(typecheck/lint)はchallenge対象外。data integrity gateのみを機械的challengeで保証"
   },

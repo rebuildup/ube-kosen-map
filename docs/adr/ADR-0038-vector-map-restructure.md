@@ -20,7 +20,7 @@
 React Compiler系ルール（refs/set-state-in-effect）の警告25件が残り、
 状態の所有関係が不明瞭なため変更時の回帰リスクが高い。
 
-## Requirements（docs/product/requirements.md より）
+## Requirements（docs/requirements.md より）
 
 維持すべき振る舞い: F1–F7（俯瞰・パン/ズーム・建物選択→フロア・設備ピン・
 フルスクリーン・モバイル・a11y）。これらを壊さずに内部構造を改善する。

@@ -1,4 +1,4 @@
-import type { Coordinate, ViewBox } from "../../../types/map";
+import type { Coordinate, ViewBox } from "../../../mapTypes";
 
 /**
  * Pure screen <-> SVG viewBox coordinate transforms.

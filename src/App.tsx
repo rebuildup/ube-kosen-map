@@ -1,7 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from "react";
 
-import VectorMap from "./components/map/VectorMap";
-import { LanguageProvider } from "./context/LanguageContext";
+import VectorView from "./components/map/VectorView";
+import { LanguageProvider } from "./LanguageContext";
 import amenitiesJson from "./data/mapAmenities.json";
 
 type AmenityPoint = {
@@ -18,7 +18,7 @@ type AmenityPoint = {
 const amenities = amenitiesJson as AmenityPoint[];
 
 // Three.js is heavy: keep it out of the initial 2D bundle.
-const Campus3DView = lazy(() => import("./components/campus3d/Campus3DView"));
+const Campus3DView = lazy(() => import("./components/Campus3DView"));
 
 const App = () => {
   const [viewMode, setViewMode] = useState<"2d" | "3d">("2d");
@@ -80,7 +80,7 @@ const App = () => {
               <Campus3DView height="100%" />
             </Suspense>
           ) : (
-            <VectorMap
+            <VectorView
               mode="display"
               points={points}
               height="100%"

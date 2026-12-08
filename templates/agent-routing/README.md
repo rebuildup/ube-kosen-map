@@ -12,7 +12,7 @@
 
 この entrypoint は **自発的な委譲選択の保証にはなりません**。生成した root contract と harness 側の tool permission/hook で、roleに対応しないネイティブ委譲を制限してください。CLIが存在しない環境やHerdrの検出に失敗した場合は `blocked` とし、ユーザーが認可していない代替経路を使用しないでください。
 
-テスト: `node --test templates/agent-routing/dispatch.test.mts templates/agent-routing/routing-regressions.test.mts`。TypeScriptの型検査は `bun run typecheck`、直接実行は Bun または Node.js 22.18以降を利用します。外部の認証・Herdr・OMPを実際に動かすE2Eは対象マシンで別途実施し、通過するまで運用readyとはしません。
+テスト: `node --test templates/agent-routing/dispatch.test.mts templates/agent-routing/regressions.test.mts`。TypeScriptの型検査は `bun run typecheck`、直接実行は Bun または Node.js 22.18以降を利用します。外部の認証・Herdr・OMPを実際に動かすE2Eは対象マシンで別途実施し、通過するまで運用readyとはしません。
 Claude Codeのhookは`materialize.mts --claude-hook` が起動時のruntime（Node / Bun）に合わせて生成します。Bun-only環境では `bun /path/to/project-init/templates/agent-routing/materialize.mts --target /path/to/project --claude-hook` を使ってください。runtimeの違う静的hookを手動コピーするとfail-openになる危険があるため、固定commandのサンプルは提供しません。
 Claude Code でnative delegationを停止したい場合は、`materialize.mts --claude-hook` で`hooks.PreToolUse`をproject-local `.claude/settings.json` へ競合なく統合してください。このhookは `Agent` / `Task` 呼び出しのみ拒否し、任意のBash経由での別CLI起動は防げません。一般のread/searchやnative observational helperにも影響するため、project固有の許可境界と合わせて導入してください。project-local初期適用は`materialize.mts`を使います。すべてのharnessの任意Shell迂回を保証するものではありません。
 
@@ -26,4 +26,4 @@ Claude Code でnative delegationを停止したい場合は、`materialize.mts -
 
 pane容量上限では既定でqueued/blockerとなり、新規tabを増やしません。`overflow: "new-tab"` を明示した場合だけ `Work2` 等を上限まで作成します。手動で配置したpaneの無断移動・削除・focus変更はしません。同時起動をserialiseするlocal lockが残った場合は古いagent/副作用を調べてから手動reconcileします。live resource leaseや複数hostのfencingはLayoutの外側で必須です。
 
-`bun test layout.test.mts dispatch.integration.test.mts` でplannerとmock CLI lifecycleのregressionを確認します。Herdr実機・各OS/providerのE2E、既存repoへのCLI/hook初期適用は`materialize.mts`を使います。実機E2Eと実運用時の経路監査は別途必要であり、配布だけで運用Readyとはしません。
+`bun test layout.test.mts dispatch.cli.test.mts` でplannerとmock CLI lifecycleのregressionを確認します。Herdr実機・各OS/providerのE2E、既存repoへのCLI/hook初期適用は`materialize.mts`を使います。実機E2Eと実運用時の経路監査は別途必要であり、配布だけで運用Readyとはしません。

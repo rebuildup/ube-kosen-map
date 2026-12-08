@@ -66,7 +66,7 @@ export function materialize(project:string,claudeHook=false,check=false) {
     next.managed[relative]=sha(content);
   }
   const config=join(scriptDir,'agent-routing.json');
-  if(existing(config)===undefined) writes.set(config,readFileSync(join(sourceRoot,'agent-routing.example.json'),'utf8'));
+  if(existing(config)===undefined) writes.set(config,readFileSync(join(sourceRoot,'example.json'),'utf8'));
   const agentsPath=join(target,'AGENTS.md'),agents=existing(agentsPath)??'';
   const start=agents.indexOf(markerStart),end=agents.indexOf(markerEnd);
   if((start>=0)!==(end>=0)) throw new Error('incomplete AGENTS.md routing marker');

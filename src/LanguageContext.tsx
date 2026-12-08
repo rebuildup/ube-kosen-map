@@ -2,11 +2,11 @@
 import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 
-import type { Language, Translations } from "../utils/translations";
+import type { Language, Translations } from "./translations";
 import {
   getTranslationValue,
   getTranslationsForLanguage,
-} from "../utils/translations";
+} from "./translations";
 
 interface LanguageContextType {
   language: Language;

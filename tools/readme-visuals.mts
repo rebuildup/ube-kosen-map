@@ -440,7 +440,7 @@ await compose("cluster", {
   at: { fx: 0.5, fy: 0.46 },
 });
 await sleep(900);
-await shot("readme-00-cluster.png");
+await shot("00-cluster.png");
 await report("cluster");
 
 /* ---- Shot 1: campus overview -------------------------------------- */
@@ -458,7 +458,7 @@ await compose("campus", {
   at: { fx: 0.5, fy: 0.47 },
 });
 await sleep(900);
-await shot("readme-01-campus.png");
+await shot("01-campus.png");
 await report("campus");
 
 /* ---- Shot 2: building close-up (senkouka, selected) --------------- */
@@ -488,7 +488,7 @@ await compose("building", {
   at: { fx: 0.5, fy: 0.44 },
 });
 await sleep(900);
-await shot("readme-02-building.png");
+await shot("02-building.png");
 await report("building");
 
 /* ---- Shot 3: floor isolation (senkouka 2F) ------------------------ */
@@ -526,7 +526,7 @@ await compose("floor", {
   at: { fx: 0.36, fy: 0.45 },
 });
 await sleep(900);
-await shot("readme-03-floor.png");
+await shot("03-floor.png");
 await report("floor");
 
 /* ---- Shot 4: room selected ---------------------------------------- */
@@ -654,7 +654,7 @@ if (!pickedRoomId) {
     at: { fx: 0.5, fy: 0.47 },
   });
   await sleep(900);
-  await shot("readme-04-room.png");
+  await shot("04-room.png");
   await report("room");
   console.log(
     "panel:",

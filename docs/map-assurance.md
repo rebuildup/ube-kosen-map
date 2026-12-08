@@ -8,7 +8,7 @@
 
 | Property | Mechanism | 補助 | 根拠 |
 | --- | --- | --- | --- |
-| P1: 建物/フロア/設備の参照整合性（SVGグループID実在、buildingId/floorId参照、座標範囲、amenity z↔floorId一致） | contract test `quality/check-data-integrity.mts`（worker/integration/release全gate + challenge suiteで拒否/受理を実証） | — | 全称的検査を依存なしでCI実行 |
+| P1: 建物/フロア/設備の参照整合性（SVGグループID実在、buildingId/floorId参照、座標範囲、amenity z↔floorId一致） | contract test `quality/check_data_integrity.mts`（worker/integration/release全gate + challenge suiteで拒否/受理を実証） | — | 全称的検査を依存なしでCI実行 |
 | P2: pin座標変換は回転の逆写像（`inverse ∘ transform = id`）かつ回転後座標は非負 | unit/property test `transformProperties.test.ts`（seeded 500点） | 型 | 全入力は連続空間のため標本検査。式は回転行列の性質上厳密 |
 | P3: ズーム/パンはanchor・中心・ピンチ中心を保存し、spanはlimits内 | unit/property test（同上、seeded 200–300ケース/性質） | 型 | clamp縮退時の境界はlimits検査で網羅 |
 | P4: client↔viewBox↔screen変換はletterboxを考慮し往復一致、content rectはSVG内に収まる | unit/property test（同上） | 型 | DOM実測値はfreeze時の実機確認で補完 |

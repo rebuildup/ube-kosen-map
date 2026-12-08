@@ -1,5 +1,5 @@
-import type { Coordinate } from "../../../types/map";
-import type { MeasuredRect } from "./coordinateTransform";
+import type { Coordinate } from "../../../mapTypes";
+import type { MeasuredRect } from "../viewport/coordinateTransform";
 
 /**
  * Pure card placement: picks the least-bad side of an anchor point for the

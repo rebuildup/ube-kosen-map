@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { CAMPUS_MAP_BOUNDS } from "../../../data/buildings";
 import type { BuildingFloorConfig } from "../../../data/floorConfig";
-import type { ViewBox } from "../../../types/map";
+import type { ViewBox } from "../../../mapTypes";
 import {
   clientToMapCoordinate,
   clientToViewBoxCoordinate,
@@ -13,7 +13,7 @@ import {
 import {
   resolveDetectedFloorId,
   resolveFocusedFloorId,
-} from "./floorSelection";
+} from "../interaction/floorSelection";
 import {
   inverseTransformPinCoordinate,
   transformPinCoordinate,
@@ -25,7 +25,7 @@ import {
   zoomViewBoxCentered,
   type PinchZoomStart,
   type ViewBoxSpanLimits,
-} from "./viewport";
+} from "./viewBox";
 
 /** Deterministic PRNG so failures reproduce. */
 const mulberry32 = (seed: number) => () => {
