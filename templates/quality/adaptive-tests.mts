@@ -8,7 +8,7 @@ interface Options {
   config?: string;
   check?: string;
   context?: string;
-  environment?: string;
+  env?: string;
   state?: string;
   force?: boolean;
 }
@@ -64,7 +64,7 @@ for (let i = 2; i < process.argv.length; i++) {
       case '--config': options.config = value; break;
       case '--check': options.check = value; break;
       case '--context': options.context = value; break;
-      case '--environment': options.environment = value; break;
+      case '--environment': options.env = value; break;
       case '--state': options.state = value; break;
     }
   } else throw new Error('Unknown option: ' + key);
@@ -91,7 +91,7 @@ const check: Check = {
   maxInterval: rawCheck.maxInterval,
 };
 
-const adaptive = check.allowDefer === true && !check.required && options.context === 'worker' && Boolean(options.environment) && !options.force && !process.env.CI;
+const adaptive = check.allowDefer === true && !check.required && options.context === 'worker' && Boolean(options.env) && !options.force && !process.env.CI;
 if (adaptive && !options.state) throw new Error('Adaptive worker checks require an isolated --state path');
 const statePath = resolve(options.state || '.tmp/adaptive-tests/state.json');
 let fingerprint: string | null = null;
@@ -108,7 +108,7 @@ if (adaptive) {
     if (files.length > 0) {
       const digest = createHash('sha256');
       const bunVersion = 'bun' in process.versions ? process.versions.bun : null;
-      digest.update(JSON.stringify({ version: VERSION, command: check.command, inputs: check.inputs, environment: options.environment, platform: process.platform, arch: process.arch, runtime: process.version, bun: bunVersion }));
+      digest.update(JSON.stringify({ version: VERSION, command: check.command, inputs: check.inputs, env: options.env, platform: process.platform, arch: process.arch, runtime: process.version, bun: bunVersion }));
       for (const file of files) {
         digest.update(file).update('\0').update(readFileSync(file)).update('\0');
       }
